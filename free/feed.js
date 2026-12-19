@@ -1,5 +1,5 @@
 import { supabase } from "../supabase-client.js";
-import { postCover, postDetail, webUrl } from "../post-model.js";
+import { displayTitle, postCover, postDetail, webUrl } from "../post-model.js";
 import { useStaticCatalog } from "./legacy-mode.js";
 
 async function fromDatabase() {
@@ -43,7 +43,7 @@ async function fromStaticCatalog() {
       id: file.id, kind: "pdf", date: file.createdTime, file: url, url,
       title: file.name.replace(/\.pdf$/i, "").replace(/\s*\(\d+\)$/, "")
         .replace(/_+/g, " ").replace(/\s+-\s+|\s*-\s*(?=[A-Z])/g, " – ").replace(/\s{2,}/g, " ").trim(),
-      cover: new URL(`cover/${encodeURIComponent(file.id)}.jpg`, location.href).href,
+      cover: null,
       latest: latestUrls.has(path),
     };
   });
@@ -54,7 +54,7 @@ export const feed = (async () => {
   const posts = new Map();
   for (const result of [legacy, database]) {
     if (result.status === "fulfilled") {
-      for (const post of result.value) posts.set(post.id, post);
+      for (const post of result.value) posts.set(post.id, { ...post, title: displayTitle(post.title) });
     }
   }
   return {

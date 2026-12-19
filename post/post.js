@@ -1,5 +1,5 @@
 import { supabase } from "../supabase-client.js";
-import { postCover, postDetail, postTypes, webUrl } from "../post-model.js";
+import { displayTitle, postCover, postDetail, postTypes, webUrl } from "../post-model.js";
 
 const content = document.getElementById("content");
 const id = new URLSearchParams(location.search).get("id");
@@ -80,7 +80,7 @@ async function relatedPosts(post) {
     image.loading = "lazy";
     image.addEventListener("error", () => { image.src = "/a/washim-lab.png"; }, { once: true });
     image.src = postCover(other) || "/a/washim-lab.png";
-    card.append(image, element("span", "", other.title));
+    card.append(image, element("span", "", displayTitle(other.title)));
     grid.append(card);
   }
   section.hidden = false;
@@ -93,7 +93,7 @@ else {
     .eq("id", id).eq("status", "published").maybeSingle();
   if (error || !post) content.replaceChildren(element("p", "error", "This post is unavailable."));
   else {
-    renderPost(post);
+    renderPost({ ...post, title: displayTitle(post.title) });
     await relatedPosts(post);
   }
 }
