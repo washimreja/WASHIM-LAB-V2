@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gallery · Washim Reja (techwithnandini.ai)</title>
+<title>Gallery · Washim Lab</title>
 <link rel="icon" type="image/png" href="../a/washim-lab.png">
-<meta name="description" content="Photos from Washim Reja's events, meetups and creator moments.">
+<meta name="description" content="Washim Reja’s photo gallery at Washim Lab.">
 <meta property="og:title" content="Gallery · Washim Reja">
-<meta property="og:description" content="Events, meetups and moments with the community.">
-<meta property="og:image" content="/a/reel.jpg">
+<meta property="og:description" content="Washim Reja’s photo gallery at Washim Lab.">
+<meta property="og:image" content="/a/washim-lab.png">
 <meta property="og:url" content="/gallery/">
 <link rel="canonical" href="/gallery/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +16,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/free/free.css?v=4741a353">
 <link rel="stylesheet" href="gallery.css?v=3b629e63">
+<style>
+  #coming-soon { min-height: calc(100svh - 100px); display: grid; place-content: center; justify-items: center; text-align: center; padding-block: 40px 10vh }
+  #coming-soon .d { margin: 18px 0 36px; font-size: clamp(52px, 14vw, 154px) }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs></svg>
@@ -23,6 +27,14 @@
   <a class="me" href="/"><img src="../a/washim-lab.png" alt="" width="40" height="40"><b>Washim Lab</b></a>
 </header>
 
+<main id="coming-soon" class="wrap">
+  <div class="k">Gallery</div>
+  <h1 class="d">Coming <i>Soon</i></h1>
+  <a class="btn ghost sm" href="/">← Back to home</a>
+</main>
+
+<!-- Set data-live="true" to show the gallery, or "false" for Coming Soon. -->
+<template id="gallery" data-live="false">
 <main>
   <section class="intro wrap">
     <div class="k">Washim Reja · techwithnandini.ai</div>
@@ -62,6 +74,15 @@
   <div class="lb-c" id="lbC"></div>
 </div>
 
-<script src="gallery.js?v=f64b37fd"></script>
+</template>
+<script>
+  const gallery = document.getElementById('gallery');
+  if (gallery.dataset.live === 'true') {
+    document.getElementById('coming-soon').replaceWith(gallery.content);
+    const script = document.createElement('script');
+    script.src = 'gallery.js?v=f64b37fd';
+    document.body.append(script);
+  }
+</script>
 </body>
 </html>
